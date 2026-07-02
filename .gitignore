@@ -1,0 +1,24 @@
+.DS_Store
+.git
+.idea
+.vscode
+node_modules
+dist
+build
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.venv
+venv
+.env
+coverage
+backend/media
+backend/static
+frontend/package-lock.json
+
+# 项目文档与对话记录
+题目.md
+迭代.md
+代码生成.md
+对话/

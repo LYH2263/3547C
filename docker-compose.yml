@@ -1,0 +1,52 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: label-3547-db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: db_jiaowuxitong
+      MYSQL_ROOT_PASSWORD: 123456
+      TZ: Asia/Shanghai
+    ports:
+      - "13547:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build: ./backend
+    container_name: label-3547-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SECRET_KEY: django-insecure-label-3547-jiaowu-2026
+      DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend,testserver
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: db_jiaowuxitong
+      DB_USER: root
+      DB_PASSWORD: 123456
+    ports:
+      - "8547:8000"
+    volumes:
+      - backend_media:/app/media
+
+  frontend:
+    build: ./frontend
+    container_name: label-3547-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3547:80"
+
+volumes:
+  mysql_data:
+  backend_media:
